@@ -1,0 +1,163 @@
+---
+import Base from "../layouts/Base.astro";
+import BeforeAfter from "../components/BeforeAfter.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import Faq from "../components/Faq.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE, OFFER, STEPS, NICHES, PROJECTS, GENERAL_FAQ } from "../data/site";
+import { service, faq } from "../data/schema";
+
+const bookHref = SITE.bookingUrl || "/contact";
+const featured = PROJECTS.slice(0, 3);
+---
+<Base
+  title="Création de site web : artisans, gîtes, thérapeutes | Perry Doyigbe"
+  description="Développeur web freelance : sites professionnels pour artisans, gîtes et thérapeutes, rapides et bien référencés. Livrés en 5 jours, dès 490 €."
+  path="/"
+  jsonld={[service(), faq(GENERAL_FAQ)]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Création de sites web qui font venir des clients</h1>
+        <p class="lead">
+          Je suis Perry Doyigbe, développeur web. Je crée des sites professionnels pour les artisans, les gîtes et les thérapeutes,
+          livrés en {OFFER.delay}, à partir de {OFFER.price} €.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-signal" href={bookHref}>Réserver un appel de 15 min</a>
+          <a class="btn btn-ghost" href="/realisations">Voir mes réalisations</a>
+        </div>
+      </div>
+      <BeforeAfter />
+    </div>
+  </section>
+
+  <section class="section summary" aria-labelledby="bref">
+    <div class="wrap">
+      <h2 id="bref" class="visually-hidden">En bref</h2>
+      <dl class="facts">
+        <div><dt>Ce que je fais</dt><dd>Sites vitrines rapides, adaptés aux téléphones et bien référencés.</dd></div>
+        <div><dt>Pour qui</dt><dd>Artisans du bâtiment, gîtes et chambres d'hôtes, thérapeutes indépendants.</dd></div>
+        <div><dt>Délai</dt><dd>{OFFER.delay}, {OFFER.delayNote}.</dd></div>
+        <div><dt>Prix</dt><dd>{OFFER.priceLabel}. Maintenance en option : {OFFER.maintenance.priceLabel}.</dd></div>
+        <div><dt>Où</dt><dd>À distance, depuis le Maroc, pour la France, la Belgique, la Suisse et l'Afrique francophone.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="pour-qui">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="pour-qui">Pour qui je travaille</h2>
+        <p class="lead">Trois métiers, que je connais bien. Chaque site part de ce que vos clients cherchent vraiment.</p>
+      </div>
+      <ul class="rules cols niches">
+        {NICHES.map((n) => (
+          <li>
+            <h3><a href={`/${n.slug}`}>{n.short}</a></h3>
+            <div class="niche-body">
+              <p>{n.pitch}</p>
+              <a class="more" href={`/${n.slug}`}>Site pour {n.title.toLowerCase()} : ce qui est inclus</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="methode">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="methode">Comment ça se passe</h2>
+        <p class="lead">Quatre étapes, un seul interlocuteur, aucune surprise sur le prix.</p>
+      </div>
+      <ol class="steps">
+        {STEPS.map((s) => <li><h3>{s.title}</h3><p class="muted">{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="realisations">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="realisations">Quelques réalisations</h2>
+        <p class="lead">Restaurant, immobilier, commerce en ligne : des sites conçus et développés de bout en bout.</p>
+      </div>
+      <div class="projects">
+        {featured.map((p, i) => <ProjectRow project={p} index={i} />)}
+      </div>
+      <p class="all"><a class="btn btn-ghost" href="/realisations">Toutes les réalisations</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="offre" aria-labelledby="offre-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="offre-title">L'offre</h2>
+        <p class="lead">Un prix de départ clair. Le prix exact est fixé dans le devis, avant de commencer.</p>
+      </div>
+      <div class="offer">
+        <div class="main">
+          <h3>{OFFER.name}</h3>
+          <p class="price"><span>{OFFER.priceLabel}</span></p>
+          <p class="muted">Livré en {OFFER.delay}, {OFFER.delayNote}.</p>
+          <ul class="checks">{OFFER.includes.map((i) => <li>{i}</li>)}</ul>
+          <p class="muted pay">Paiement : {OFFER.payment}.</p>
+          <a class="btn btn-signal" href={bookHref}>Demander mon devis</a>
+        </div>
+        <div class="side">
+          <h3>{OFFER.maintenance.name}, en option</h3>
+          <p class="price small"><span>{OFFER.maintenance.priceLabel}</span></p>
+          <ul class="checks">{OFFER.maintenance.includes.map((i) => <li>{i}</li>)}</ul>
+          <p class="muted">Sans engagement de durée. Le site et le nom de domaine restent à vous.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={GENERAL_FAQ} />
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(4rem, 8vw, 6rem); }
+  .hero .wrap { display: grid; gap: clamp(2.5rem, 5vw, 3.5rem); align-items: center; }
+  .hero-text { display: grid; gap: 1.4rem; max-width: 56rem; }
+  .hero h1 { max-width: 16ch; }
+  @media (min-width: 66rem) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3.5rem; }
+    .hero h1 { font-size: clamp(2.6rem, 4.4vw, 4rem); }
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; }
+
+  .summary { padding-block: 0 clamp(3rem, 6vw, 4.5rem); border-top: 0 !important; }
+  .facts { margin: 0; display: grid; border-top: 2px solid var(--ink); }
+  .facts div { display: grid; gap: .2rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 48rem) { .facts div { grid-template-columns: 12rem 1fr; gap: 2rem; } }
+  .facts dt { font-weight: 700; font-stretch: 112%; }
+  .facts dd { margin: 0; color: var(--muted); }
+
+  .niches h3 { font-stretch: 125%; font-weight: 800; font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -0.02em; }
+  .niches h3 a { color: var(--ink); text-decoration: none; }
+  .niches h3 a:hover { color: var(--cobalt); }
+  .niche-body { display: grid; gap: .6rem; }
+  .more { font-weight: 700; font-stretch: 112%; }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; counter-reset: s; }
+  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; } }
+  .steps li { counter-increment: s; border-top: 2px solid var(--ink); padding-top: 1rem; display: grid; gap: .5rem; align-content: start; }
+  .steps li::before { content: counter(s); font-stretch: 125%; font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--cobalt); }
+
+  .projects { display: grid; gap: clamp(3rem, 6vw, 4.5rem); }
+  .all { margin-top: 3rem; }
+
+  .offer { display: grid; gap: 1.5rem; align-items: start; }
+  @media (min-width: 52rem) { .offer { grid-template-columns: 1.5fr 1fr; } }
+  .offer .main { background: var(--white); border: 2px solid var(--ink); border-radius: 16px; padding: clamp(1.5rem, 3vw, 2.5rem); display: grid; gap: 1rem; box-shadow: 8px 8px 0 var(--ink); }
+  .offer .side { border: 1px solid var(--line); border-radius: 16px; padding: clamp(1.5rem, 3vw, 2rem); display: grid; gap: .9rem; }
+  .price span { font-stretch: 125%; font-weight: 800; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; line-height: 1; }
+  .price.small span { font-size: 1.6rem; }
+  .pay { font-size: .95rem; }
+  .offer .btn { justify-self: start; margin-top: .4rem; }
+</style>

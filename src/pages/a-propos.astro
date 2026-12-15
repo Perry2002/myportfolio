@@ -1,0 +1,73 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE, EDUCATION, SKILLS } from "../data/site";
+import { breadcrumb } from "../data/schema";
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: { "@id": `${SITE.url}/#perry` },
+  url: `${SITE.url}/a-propos`,
+  name: "À propos de Perry Doyigbe",
+};
+---
+<Base
+  title="À propos : Perry Doyigbe, développeur web freelance | Parcours et CV"
+  description="Perry Doyigbe, développeur web full stack originaire du Bénin et basé au Maroc. Parcours, formation, compétences et CV à télécharger."
+  path="/a-propos"
+  jsonld={[profile, breadcrumb([{ name: "Accueil", path: "/" }, { name: "À propos", path: "/a-propos" }])]}
+>
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="text">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">À propos</li></ol></nav>
+        <h1>Bonjour, je suis Perry</h1>
+        <p class="lead">Développeur web full stack, originaire de Porto-Novo au Bénin et installé au Maroc.</p>
+        <p>
+          Je construis des sites et des applications depuis plusieurs années : des sites vitrines pour des commerces,
+          une plateforme immobilière refaite de A à Z, une boutique en ligne, une application de téléconsultation menée en équipe.
+          Aujourd'hui, je mets ce savoir-faire au service des indépendants qui n'ont ni le temps ni l'envie de s'occuper de leur site :
+          artisans, propriétaires de gîtes, thérapeutes.
+        </p>
+        <p>
+          Ma façon de travailler est simple : je comprends votre métier, je vous montre une maquette, je fixe un prix,
+          et je livre un site rapide, clair et bien référencé. Vous avez un seul interlocuteur, du premier appel à la mise en ligne.
+        </p>
+        <p class="actions">
+          <a class="btn btn-signal" href={SITE.bookingUrl || "/contact"}>Réserver un appel</a>
+          <a class="btn btn-ghost" href={SITE.cv} download>Télécharger mon CV (PDF)</a>
+        </p>
+      </div>
+      <img class="photo" src={SITE.photo} alt="Portrait de Perry Doyigbe" width="480" height="600" loading="eager" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="formation">
+    <div class="wrap">
+      <div class="section-head"><h2 id="formation">Formation</h2></div>
+      <ol class="rules cols">
+        {EDUCATION.map((e) => <li><h3>{e.title}</h3><p class="muted">{e.school}, {e.period}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="competences">
+    <div class="wrap">
+      <div class="section-head"><h2 id="competences">Compétences</h2></div>
+      <ul class="rules cols">
+        {SKILLS.map((s) => <li><h3>{s.title}</h3><ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .grid { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 52rem) { .grid { grid-template-columns: 1.5fr 1fr; gap: 4rem; } }
+  .text { display: grid; gap: 1.2rem; max-width: 42rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .5rem; }
+  .photo { width: 100%; max-width: 26rem; aspect-ratio: 4 / 5; object-fit: cover; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 8px 8px 0 var(--signal); }
+</style>

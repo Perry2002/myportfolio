@@ -1,0 +1,34 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProjectRow from "../../components/ProjectRow.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { PROJECTS } from "../../data/site";
+import { breadcrumb } from "../../data/schema";
+---
+<Base
+  title="Réalisations : sites et applications web | Perry Doyigbe"
+  description="Sites vitrines, boutiques en ligne et applications web conçus et développés par Perry Doyigbe : restaurant, immobilier, parapharmacie, téléconsultation."
+  path="/realisations"
+  jsonld={[breadcrumb([{ name: "Accueil", path: "/" }, { name: "Réalisations", path: "/realisations" }])]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Réalisations</li></ol></nav>
+      <h1>Réalisations</h1>
+      <p class="lead">Des projets menés de la conception à la mise en ligne, souvent seul, parfois en équipe.</p>
+    </div>
+  </section>
+  <section class="section list">
+    <div class="wrap projects">
+      {PROJECTS.map((p, i) => <ProjectRow project={p} index={i} headingLevel="h2" />)}
+    </div>
+  </section>
+  <CtaBand title="Votre projet est le prochain" />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) 1rem; }
+  .hero .wrap { display: grid; gap: 1.2rem; }
+  .list { border-top: 0 !important; }
+  .projects { display: grid; gap: clamp(3rem, 6vw, 5rem); }
+</style>

@@ -1,0 +1,120 @@
+---
+import "../styles/global.css";
+import { SITE } from "../data/site";
+import { person, website } from "../data/schema";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  jsonld?: object[];
+  noindex?: boolean;
+  ogImage?: string;
+}
+const { title, description, path = Astro.url.pathname, jsonld = [], noindex = false, ogImage = "/og.png" } = Astro.props;
+const canonical = new URL(path.replace(/\/$/, "") || "/", SITE.url).href;
+const ld = [person(), website(), ...jsonld];
+const nav = [
+  { href: "/#offre", label: "Offre" },
+  { href: "/realisations", label: "Réalisations" },
+  { href: "/a-propos", label: "À propos" },
+  { href: "/contact", label: "Contact" },
+];
+const bookHref = SITE.bookingUrl || "/contact";
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="author" content={SITE.name} />
+    <meta name="theme-color" content="#0e1726" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, SITE.url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
+  </head>
+  <body>
+    <a class="skip" href="#contenu">Aller au contenu</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="wordmark" href="/" aria-label={`${SITE.name}, accueil`}>Perry Doyigbe</a>
+        <nav aria-label="Navigation principale">
+          <ul>
+            {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) && n.href !== "/#offre" ? "page" : undefined}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+        <a class="btn btn-signal book" href={bookHref}>Réserver un appel</a>
+      </div>
+    </header>
+    <main id="contenu">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <p class="foot-name">Perry Doyigbe</p>
+          <p>{SITE.role}. Sites web pour artisans, gîtes et thérapeutes.</p>
+          <p>Basé au Maroc, je travaille à distance avec la France, la Belgique, la Suisse et l'Afrique francophone.</p>
+        </div>
+        <nav aria-label="Pages du site">
+          <ul>
+            <li><a href="/creation-site-artisan">Site pour artisan</a></li>
+            <li><a href="/creation-site-gite">Site pour gîte</a></li>
+            <li><a href="/creation-site-therapeute">Site pour thérapeute</a></li>
+            <li><a href="/realisations">Réalisations</a></li>
+            <li><a href="/a-propos">À propos et CV</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+          <ul class="social">
+            {SITE.social.map((s) => <li><a href={s.url} rel="me noopener" target="_blank">{s.label}</a></li>)}
+          </ul>
+          <p class="legal"><a href="/mentions-legales">Mentions légales</a></p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import { inject } from "@vercel/analytics";
+      inject();
+    </script>
+  </body>
+</html>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(242, 244, 247, .92); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 1.5rem; min-height: 4.25rem; }
+  .wordmark { font-stretch: 125%; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; margin-right: auto; }
+  nav ul { list-style: none; display: flex; gap: 1.4rem; margin: 0; padding: 0; }
+  .bar nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-stretch: 112%; font-size: .95rem; }
+  .bar nav a:hover, .bar nav a[aria-current="page"] { color: var(--cobalt); }
+  .book { padding: .55rem 1rem; font-size: .95rem; }
+  @media (max-width: 52rem) {
+    .bar { flex-wrap: wrap; gap: .5rem 1rem; padding-block: .6rem; }
+    .book { padding: .4rem .8rem; font-size: .85rem; box-shadow: 2px 2px 0 var(--ink); }
+    .bar nav { order: 3; width: 100%; overflow-x: auto; }
+    .bar nav ul { gap: 1.1rem; padding-bottom: .2rem; }
+  }
+  .site-footer { background: var(--ink); color: #c9d1dd; padding-block: 3.5rem 4rem; margin-top: 0; }
+  .site-footer a { color: #fff; }
+  .foot { display: grid; gap: 2rem; }
+  @media (min-width: 48rem) { .foot { grid-template-columns: 1.4fr 1fr 1fr; } }
+  .foot p + p { margin-top: .5rem; }
+  .foot-name { font-stretch: 125%; font-weight: 800; font-size: 1.4rem; color: #fff; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .social { margin-top: .9rem !important; }
+  .legal { margin-top: 1.2rem !important; font-size: .9rem; }
+</style>

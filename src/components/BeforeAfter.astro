@@ -1,0 +1,116 @@
+---
+// Curseur avant / après : une fiche d'annuaire devient un vrai site.
+// Accessible : un vrai <input type="range"> pilote la comparaison (souris, doigt, clavier).
+---
+<div class="ba-wrap">
+<figure class="ba" style="--pos: 50%" aria-label="Exemple fictif : une fiche d'annuaire comparée à un site professionnel">
+  <div class="layer before" aria-hidden="true">
+    <span class="tag">Avant</span>
+    <div class="listing">
+      <p class="l-name">Plomberie Martin</p>
+      <p class="l-cat">Plombier</p>
+      <dl>
+        <div><dt>Adresse</dt><dd>12 rue des Tilleuls, Angers</dd></div>
+        <div><dt>Téléphone</dt><dd>02 •• •• •• ••</dd></div>
+        <div><dt>Site web</dt><dd class="none">aucun</dd></div>
+        <div><dt>Horaires</dt><dd>non renseignés</dd></div>
+      </dl>
+      <p class="l-foot">Une ligne parmi trente autres plombiers.</p>
+    </div>
+  </div>
+
+  <div class="layer after" aria-hidden="true">
+    <span class="tag tag-after">Après</span>
+    <div class="site">
+      <div class="s-top"><span>Plomberie Martin</span><span class="s-call">Appeler</span></div>
+      <div class="s-hero">
+        <p class="s-name">Plomberie<br />Martin</p>
+        <p class="s-sub">Plombier à Angers et alentours</p>
+        <p class="s-plate">02 41 •• •• ••</p>
+      </div>
+      <ul class="s-list">
+        <li>Recherche de fuite</li>
+        <li>Chauffe-eau</li>
+        <li>Salle de bains</li>
+      </ul>
+      <p class="s-cta">Demander un devis gratuit</p>
+    </div>
+  </div>
+
+  <div class="handle" aria-hidden="true"><span class="knob"></span></div>
+  <label class="visually-hidden" for="ba-range">Comparer la fiche d'annuaire et le site</label>
+  <input id="ba-range" class="range" type="range" min="0" max="100" value="50" />
+</figure>
+<p class="ba-caption">Faites glisser : une simple fiche d'annuaire devient un site qui donne envie d'appeler. <span>(Exemple fictif.)</span></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".ba").forEach((fig) => {
+    const range = fig.querySelector<HTMLInputElement>(".range")!;
+    const set = (v: number) => fig.style.setProperty("--pos", `${v}%`);
+    range.addEventListener("input", () => set(Number(range.value)));
+    // Un seul mouvement d'invitation au chargement (désactivé si l'utilisateur réduit les animations)
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let t = 0;
+      const start = performance.now();
+      const hint = (now: number) => {
+        t = (now - start) / 1400;
+        if (t >= 1 || range.dataset.touched) return;
+        const v = 50 + Math.sin(t * Math.PI * 2) * 14 * (1 - t);
+        set(v);
+        range.value = String(v);
+        requestAnimationFrame(hint);
+      };
+      range.addEventListener("pointerdown", () => (range.dataset.touched = "1"), { once: true });
+      setTimeout(() => requestAnimationFrame(hint), 700);
+    }
+  });
+</script>
+
+<style>
+  .ba { position: relative; margin: 0; border-radius: 16px; overflow: hidden; border: 2px solid var(--ink); background: var(--white); aspect-ratio: 5 / 4; min-height: 24rem; user-select: none; box-shadow: 8px 8px 0 var(--ink); }
+  .layer { position: absolute; inset: 0; display: grid; place-items: center; padding: 3.2rem 1.5rem 1.5rem; }
+  .before { background: repeating-linear-gradient(135deg, #e9ecf0 0 12px, #e3e7ec 12px 24px); }
+  .after { background: var(--white); clip-path: inset(0 0 0 var(--pos)); }
+
+  .tag { position: absolute; top: 1rem; left: 1rem; font-size: .85rem; font-weight: 700; font-stretch: 112%; background: var(--white); border: 1.5px solid var(--ink); border-radius: 999px; padding: .25rem .75rem; }
+  .tag-after { left: auto; top: auto; right: 1rem; bottom: 1rem; background: var(--signal); }
+
+  .listing { width: min(22rem, 100%); background: var(--white); border: 1px solid #cfd5dd; border-radius: 8px; padding: 1.1rem 1.2rem; color: #616b79; font-size: .95rem; }
+  .l-name { font-weight: 700; color: #3a4350; font-size: 1.1rem; }
+  .l-cat { font-size: .85rem; margin-bottom: .7rem; }
+  .listing dl { margin: 0; display: grid; gap: .35rem; }
+  .listing dl div { display: grid; grid-template-columns: 6rem 1fr; }
+  .listing dt { color: #8a93a0; }
+  .listing dd { margin: 0; }
+  .none { color: #b3261e; font-weight: 600; }
+  .l-foot { margin-top: .8rem; font-size: .85rem; font-style: italic; }
+
+  .site { width: min(30rem, 100%); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: #f6f8fa; box-shadow: 0 1px 0 var(--line); }
+  .s-top { display: flex; justify-content: space-between; align-items: center; background: var(--white); padding: .55rem .9rem; font-weight: 700; font-stretch: 112%; font-size: .85rem; border-bottom: 1px solid var(--line); }
+  .s-call { background: var(--signal); border: 1.5px solid var(--ink); border-radius: 6px; padding: .1rem .5rem; }
+  .s-hero { padding: 1rem .9rem .9rem; background-image: linear-gradient(#e6ecf2 1px, transparent 1px), linear-gradient(90deg, #e6ecf2 1px, transparent 1px); background-size: 16px 16px; }
+  .s-name { font-stretch: 125%; font-weight: 800; text-transform: uppercase; color: #0b5fa5; line-height: .9; font-size: clamp(1.6rem, 3.4vw, 2.5rem); }
+  .s-sub { font-weight: 600; font-stretch: 112%; margin-top: .4rem; font-size: .95rem; }
+  .s-plate { display: inline-block; margin-top: .6rem; background: var(--signal); border: 2px solid var(--ink); border-radius: 6px; padding: .2rem .6rem; font-weight: 800; font-stretch: 125%; font-size: 1.15rem; box-shadow: 2px 2px 0 var(--ink); }
+  .s-list { list-style: none; margin: 0; padding: .3rem .9rem; background: var(--white); }
+  .s-list li { padding: .35rem 0; border-bottom: 1px solid var(--line); font-weight: 600; font-size: .9rem; }
+  .s-cta { margin: .7rem .9rem .9rem; display: inline-block; background: #0b5fa5; color: #fff; border-radius: 6px; padding: .35rem .7rem; font-weight: 700; font-size: .85rem; }
+
+  .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 0; border-left: 3px solid var(--ink); pointer-events: none; }
+  .knob { position: absolute; top: 50%; left: -1.45rem; width: 2.6rem; height: 2.6rem; margin-top: -1.3rem; border-radius: 50%; background: var(--signal); border: 3px solid var(--ink); }
+  .knob::before, .knob::after { content: ""; position: absolute; top: 50%; width: 0; height: 0; margin-top: -5px; border: 5px solid transparent; }
+  .knob::before { left: 4px; border-right-color: var(--ink); }
+  .knob::after { right: 4px; border-left-color: var(--ink); }
+
+  .range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .ba-caption { margin-top: 1.1rem; color: var(--muted); font-size: .95rem; }
+  .ba-caption span { white-space: nowrap; }
+  .ba:has(.range:focus-visible) { outline: 3px solid var(--cobalt); outline-offset: 4px; }
+
+  @media (max-width: 40rem) {
+    .ba { aspect-ratio: auto; min-height: 30rem; }
+    .layer { padding: 3.4rem .9rem .9rem; }
+    .tag { font-size: .75rem; }
+  }
+</style>

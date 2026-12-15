@@ -1,0 +1,99 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE, NICHES } from "../data/site";
+import { breadcrumb } from "../data/schema";
+---
+<Base
+  title="Contact : demander un devis de site web | Perry Doyigbe"
+  description="Parlez-moi de votre projet de site : réponse sous 24 h ouvrées. Devis gratuit pour artisans, gîtes et thérapeutes."
+  path="/contact"
+  jsonld={[breadcrumb([{ name: "Accueil", path: "/" }, { name: "Contact", path: "/contact" }])]}
+>
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="intro">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">Contact</li></ol></nav>
+        <h1>Parlons de votre site</h1>
+        <p class="lead">Décrivez votre activité en quelques mots. Je vous réponds sous 24 h ouvrées avec une proposition d'appel.</p>
+        {SITE.bookingUrl && <p><a class="btn btn-signal" href={SITE.bookingUrl}>Réserver directement un appel de 15 min</a></p>}
+        <p>Ou par email : <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      </div>
+
+      <form class="form" id="contact-form" novalidate>
+        <label class="field">Votre nom
+          <input name="name" autocomplete="name" required />
+        </label>
+        <label class="field">Votre email
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label class="field">Votre activité
+          <select name="activity">
+            {NICHES.map((n) => <option>{n.short}</option>)}
+            <option>Autre</option>
+          </select>
+        </label>
+        <label class="field">Votre message
+          <textarea name="message" rows="6" required placeholder="Votre métier, votre ville, si vous avez déjà un site…"></textarea>
+        </label>
+        <p class="hp" aria-hidden="true"><label>Ne pas remplir <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+        <button class="btn" type="submit">Envoyer le message</button>
+        <p class="form-note" role="status" aria-live="polite"></p>
+        <p class="muted small">Vos informations servent uniquement à vous répondre. Elles ne sont ni revendues ni utilisées pour autre chose.</p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script define:vars={{ endpoint: SITE.contactWorker, email: SITE.email }}>
+  const form = document.getElementById("contact-form");
+  const note = form.querySelector(".form-note");
+  const button = form.querySelector("button");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data.website) return; // robot anti-spam
+    const missing = ["name", "email", "message"].filter((k) => !String(data[k] || "").trim());
+    if (missing.length) {
+      note.dataset.state = "error";
+      note.textContent = "Remplissez votre nom, votre email et votre message.";
+      form.elements[missing[0]].focus();
+      return;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)) {
+      note.dataset.state = "error";
+      note.textContent = "Cette adresse email ne semble pas valide.";
+      form.elements.email.focus();
+      return;
+    }
+    button.disabled = true;
+    note.dataset.state = "";
+    note.textContent = "Envoi en cours…";
+    try {
+      const res = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: data.name, email: data.email, message: `[${data.activity}] ${data.message}` }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      note.dataset.state = "ok";
+      note.textContent = "Message envoyé. Je vous réponds sous 24 h ouvrées.";
+    } catch {
+      note.dataset.state = "error";
+      note.textContent = `L'envoi n'a pas fonctionné. Écrivez-moi directement à ${email}.`;
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(4rem, 8vw, 6rem); }
+  .grid { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 52rem) { .grid { grid-template-columns: 1fr 1.1fr; gap: 4rem; } }
+  .intro { display: grid; gap: 1.2rem; }
+  .form { display: grid; gap: 1.1rem; background: var(--white); border: 2px solid var(--ink); border-radius: 16px; padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 8px 8px 0 var(--ink); }
+  .form .btn { justify-self: start; }
+  .hp { position: absolute; left: -9999px; }
+  .small { font-size: .9rem; }
+</style>

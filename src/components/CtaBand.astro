@@ -1,0 +1,31 @@
+---
+import { SITE, OFFER } from "../data/site";
+interface Props { title?: string; text?: string }
+const {
+  title = "Parlons de votre site",
+  text = `Un appel de 15 minutes pour comprendre votre activité. Vous repartez avec une idée claire du site, du prix et du délai, sans engagement.`,
+} = Astro.props;
+const bookHref = SITE.bookingUrl || "/contact";
+---
+<section class="cta" aria-labelledby="cta-title">
+  <div class="wrap inner">
+    <div>
+      <h2 id="cta-title">{title}</h2>
+      <p class="lead">{text}</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-signal" href={bookHref}>Réserver un appel</a>
+      <p class="muted small">Site vitrine {OFFER.priceLabel}, livré en {OFFER.delay}.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { background: var(--cobalt); color: #fff; padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .cta h2 { color: #fff; }
+  .cta .lead { color: #dfe5ff; margin-top: 1rem; }
+  .inner { display: grid; gap: 2rem; align-items: end; }
+  @media (min-width: 52rem) { .inner { grid-template-columns: 1.6fr 1fr; } }
+  .actions { display: grid; gap: .8rem; justify-items: start; }
+  .small { font-size: .95rem; color: #dfe5ff; }
+</style>
