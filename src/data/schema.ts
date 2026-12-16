@@ -17,7 +17,7 @@ export function person() {
     image: `${SITE.url}${SITE.photo}`,
     email: `mailto:${SITE.email}`,
     knowsLanguage: SITE.languages,
-    knowsAbout: ["Création de sites web", "Développement web", "Référencement naturel (SEO)", "React", "Astro", "WordPress", "Laravel"],
+    knowsAbout: ["Création de sites web", "Développement web", "Boutiques en ligne", "Applications web", "SaaS", "Référencement naturel (SEO)", "React", "Astro", "WordPress", "Laravel"],
     alumniOf: [
       { "@type": "CollegeOrUniversity", name: "Faculté des Sciences Ibn Tofail, Kénitra" },
       { "@type": "EducationalOrganization", name: "Institut Spécialisé de Technologies Appliquées, Settat" },
@@ -52,8 +52,13 @@ export function service() {
         {
           "@type": "Offer",
           name: "Maintenance de site web",
-          priceSpecification: { "@type": "UnitPriceSpecification", price: OFFER.maintenance.price, priceCurrency: "EUR", unitText: "MONTH" },
+          priceSpecification: [
+            { "@type": "UnitPriceSpecification", price: OFFER.maintenance.price, priceCurrency: "EUR", unitText: "MONTH" },
+            { "@type": "UnitPriceSpecification", price: OFFER.maintenance.yearPrice, priceCurrency: "EUR", unitText: "ANN" },
+          ],
         },
+        { "@type": "Offer", name: "Boutique en ligne sur mesure", description: "Sur devis" },
+        { "@type": "Offer", name: "Application web ou SaaS sur mesure", description: "Sur devis" },
       ],
     },
   };

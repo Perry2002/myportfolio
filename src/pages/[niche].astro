@@ -33,7 +33,7 @@ const others = NICHES.filter((o) => o.slug !== n.slug);
         <span>Livré en {OFFER.delay}</span>
         <span>Pour {n.examples}</span>
       </p>
-      <a class="btn btn-signal" href={bookHref}>Réserver un appel de 15 min</a>
+      <a class="btn btn-accent" href={bookHref}>Réserver un appel gratuit</a>
     </div>
   </section>
 
@@ -42,7 +42,7 @@ const others = NICHES.filter((o) => o.slug !== n.slug);
       <div class="section-head">
         <h2 id="probleme">Vous vous reconnaissez ?</h2>
       </div>
-      <ul class="rules">{n.problems.map((p) => <li><p>{p}</p></li>)}</ul>
+      <ul class="list">{n.problems.map((p) => <li class="card">{p}</li>)}</ul>
     </div>
   </section>
 
@@ -51,8 +51,8 @@ const others = NICHES.filter((o) => o.slug !== n.slug);
       <div class="section-head">
         <h2 id="inclus">Ce que votre site fait pour vous</h2>
       </div>
-      <ul class="rules cols">
-        {n.features.map((f) => <li><h3>{f.title}</h3><p class="muted">{f.text}</p></li>)}
+      <ul class="tiles">
+        {n.features.map((f) => <li class="card"><h3>{f.title}</h3><p class="muted">{f.text}</p></li>)}
       </ul>
     </div>
   </section>
@@ -63,9 +63,9 @@ const others = NICHES.filter((o) => o.slug !== n.slug);
         <h2 id="prix">Prix et délai</h2>
         <p class="lead">{OFFER.name} {OFFER.priceLabel}, livré en {OFFER.delay} {OFFER.delayNote}.</p>
       </div>
-      <div>
+      <div class="card pad">
         <ul class="checks">{OFFER.includes.map((i) => <li>{i}</li>)}</ul>
-        <p class="muted note">Maintenance en option : {OFFER.maintenance.priceLabel}. Paiement : {OFFER.payment}.</p>
+        <p class="muted note">Maintenance en option : {OFFER.maintenance.priceLabel}, {OFFER.maintenance.yearLabel}. Paiement : {OFFER.payment}.</p>
       </div>
     </div>
   </section>
@@ -73,8 +73,8 @@ const others = NICHES.filter((o) => o.slug !== n.slug);
   <section class="section" aria-labelledby="etapes">
     <div class="wrap">
       <div class="section-head"><h2 id="etapes">Les étapes</h2></div>
-      <ol class="rules cols numbered">
-        {STEPS.map((s) => <li><h3>{s.title}</h3><p class="muted">{s.text}</p></li>)}
+      <ol class="tiles numbered">
+        {STEPS.map((s, i) => <li class="card"><p class="stepn">Étape {i + 1}</p><h3>{s.title}</h3><p class="muted">{s.text}</p></li>)}
       </ol>
     </div>
   </section>
@@ -90,7 +90,7 @@ const others = NICHES.filter((o) => o.slug !== n.slug);
 
   <section class="section others" aria-labelledby="autres">
     <div class="wrap">
-      <h2 id="autres" class="h-small">Je crée aussi des sites pour</h2>
+      <h2 id="autres" class="h-small">Mes autres spécialités</h2>
       <ul>
         {others.map((o) => <li><a href={`/${o.slug}`}>{o.short}</a></li>)}
       </ul>
@@ -105,13 +105,18 @@ const others = NICHES.filter((o) => o.slug !== n.slug);
   .hero .wrap { display: grid; gap: 1.4rem; justify-items: start; }
   .hero h1 { max-width: 20ch; font-size: clamp(2.2rem, 5vw, 4rem); }
   .facts-line { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; color: var(--muted); }
-  .facts-line strong { color: var(--ink); font-stretch: 112%; }
+  .facts-line strong { color: var(--ink); }
   .two { display: grid; gap: 1rem 3rem; }
   @media (min-width: 52rem) { .two { grid-template-columns: 1fr 1.4fr; } .two .section-head { margin-bottom: 0; } }
   .note { margin-top: 1.2rem; font-size: .95rem; }
-  .numbered { counter-reset: s; }
-  .numbered > li { counter-increment: s; }
-  .numbered h3::before { content: counter(s) ". "; color: var(--cobalt); }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .list li { padding: 1.1rem 1.3rem; }
+  .tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 48rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tiles li { padding: 1.5rem; display: grid; gap: .5rem; align-content: start; }
+  .pad { padding: clamp(1.5rem, 3vw, 2rem); }
+  .stepn { font-size: .85rem; font-weight: 650; color: var(--accent-ink); }
   .h-small { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin-bottom: 1rem; }
-  .others ul { list-style: none; display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; padding: 0; margin: 0; font-weight: 700; font-stretch: 112%; }
+  .others ul { list-style: none; display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; margin: 0; font-weight: 650; }
+  .others a { display: inline-block; padding: .6rem 1.1rem; border-radius: 999px; background: var(--surface); box-shadow: var(--shadow); text-decoration: none; }
 </style>

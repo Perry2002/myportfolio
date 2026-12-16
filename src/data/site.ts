@@ -5,16 +5,16 @@ export const SITE = {
   url: "https://perrydoyigbe.com",
   name: "Perry Doyigbe",
   role: "Développeur web freelance",
-  tagline: "Création de sites web pour artisans, gîtes et thérapeutes",
+  tagline: "Sites web, boutiques en ligne et applications web sur mesure",
   description:
-    "Perry Doyigbe, développeur web freelance. Je crée des sites professionnels, rapides et bien référencés pour les artisans, les gîtes et les thérapeutes, livrés en 5 jours ouvrés.",
+    "Perry Doyigbe, développeur web freelance. Je conçois et développe des sites web, des boutiques en ligne et des applications web sur mesure, rapides et bien référencés. Spécialisé dans les sites pour artisans, gîtes et thérapeutes.",
   email: "perry@perrydoyigbe.com",
   // Lien de prise de rendez-vous (Cal.com). Vide = le bouton ouvre la page contact.
   bookingUrl: "",
   location: "Maroc",
   workArea: ["France", "Belgique", "Suisse", "Maroc", "Bénin", "Afrique de l'Ouest"],
   languages: ["Français"],
-  photo: "/IMG_5640.jpg",
+  photo: "/perry-doyigbe.jpg",
   cv: "/CV_Perry_DOYIGBE.pdf",
   contactWorker: "https://contact-worker.perrydoyigbe.workers.dev",
   social: [
@@ -27,8 +27,8 @@ export const SITE = {
 
 export const OFFER = {
   name: "Site vitrine professionnel",
-  price: 490,
-  priceLabel: "à partir de 490 €",
+  price: 749,
+  priceLabel: "à partir de 749 €",
   delay: "5 jours ouvrés",
   delayNote: "après réception de vos textes et photos",
   includes: [
@@ -42,8 +42,10 @@ export const OFFER = {
   payment: "50 % à la commande, 50 % à la livraison",
   maintenance: {
     name: "Maintenance",
-    price: 29,
-    priceLabel: "29 € par mois",
+    price: 49,
+    priceLabel: "49 € par mois",
+    yearPrice: 490,
+    yearLabel: "ou 490 € par an, soit deux mois offerts",
     includes: [
       "Hébergement et certificat de sécurité",
       "Sauvegardes et mises à jour",
@@ -52,6 +54,28 @@ export const OFFER = {
     ],
   },
 };
+
+// Ce que je construis. La page d'accueil et llms.txt lisent cette liste.
+export const SERVICES = [
+  {
+    title: "Sites vitrines",
+    text: "Un site clair et rapide qui présente votre activité et transforme les visites en appels et en demandes de devis.",
+    price: `dès ${OFFER.price} €`,
+    points: ["Jusqu'à 5 pages", "Formulaire de contact ou de devis", "Livré en 5 jours ouvrés"],
+  },
+  {
+    title: "Boutiques en ligne",
+    text: "Catalogue, panier, paiement et gestion des commandes, avec WooCommerce ou une boutique développée sur mesure.",
+    price: "sur devis",
+    points: ["Fiches produits et recherche", "Paiement en ligne", "Gestion des commandes"],
+  },
+  {
+    title: "Applications web et SaaS",
+    text: "Espaces clients, tableaux de bord, outils internes ou plateformes complètes, de la base de données à l'interface.",
+    price: "sur devis",
+    points: ["Comptes et rôles utilisateurs", "Base de données et API", "Tableaux de bord"],
+  },
+];
 
 export const STEPS = [
   { title: "Un appel de 15 minutes", text: "Vous me parlez de votre activité, de vos clients et de ce que vous attendez du site. Sans engagement." },
@@ -82,7 +106,7 @@ export const NICHES: Niche[] = [
     h1: "Création de site internet pour artisans du bâtiment",
     metaTitle: "Création de site internet pour artisan du bâtiment | Perry Doyigbe",
     metaDescription:
-      "Site internet pour plombier, électricien, couvreur ou menuisier : appel en un clic, demande de devis, zone d'intervention. En 5 jours, dès 490 €.",
+      `Site internet pour plombier, électricien, couvreur ou menuisier : appel en un clic, demande de devis, zone d'intervention. En 5 jours, dès ${OFFER.price} €.`,
     pitch: "Quand un client a une fuite ou une panne, il cherche sur son téléphone et appelle le premier artisan qui inspire confiance. Votre site doit être celui-là.",
     examples: "plombiers, électriciens, couvreurs, chauffagistes, menuisiers, peintres, maçons, serruriers",
     problems: [
@@ -97,7 +121,7 @@ export const NICHES: Niche[] = [
       { title: "Vos services, clairement", text: "Dépannage, installation, rénovation : chaque prestation expliquée simplement." },
     ],
     faq: [
-      { q: "Combien coûte un site internet pour un artisan ?", a: "Mon offre de site vitrine commence à 490 €, pour un site complet de 5 pages maximum, livré en 5 jours ouvrés. La maintenance est en option à 29 € par mois." },
+      { q: "Combien coûte un site internet pour un artisan ?", a: `Mon offre de site vitrine commence à ${OFFER.price} €, pour un site complet de 5 pages maximum, livré en 5 jours ouvrés. La maintenance est en option à ${OFFER.maintenance.price} € par mois.` },
       { q: "Est-ce que mon site apparaîtra sur Google ?", a: "Le site est construit pour être bien compris par Google : pages rapides, titres et descriptions travaillés, zone d'intervention et données structurées. Je vous aide aussi à soigner votre fiche d'établissement Google, souvent la première chose que voient vos clients." },
       { q: "Je n'ai pas le temps d'écrire les textes, c'est un problème ?", a: "Non. Un appel de 15 minutes me suffit pour comprendre votre activité. Je rédige les textes et vous les relisez." },
     ],
@@ -109,7 +133,7 @@ export const NICHES: Niche[] = [
     h1: "Création de site internet pour gîtes et chambres d'hôtes",
     metaTitle: "Création de site internet pour gîte et chambre d'hôtes | Perry Doyigbe",
     metaDescription:
-      "Un site pour votre gîte ou vos chambres d'hôtes : photos mises en valeur, disponibilités, demandes de réservation directe. Livré en 5 jours, à partir de 490 €.",
+      `Un site pour votre gîte ou vos chambres d'hôtes : photos mises en valeur, disponibilités, demandes de réservation directe. Livré en 5 jours, à partir de ${OFFER.price} €.`,
     pitch: "Les plateformes de réservation vous apportent des voyageurs, mais prennent une commission sur chaque séjour. Un site à vous permet de recevoir des réservations directes et de fidéliser vos hôtes.",
     examples: "gîtes, chambres d'hôtes, locations saisonnières, petits hébergements",
     problems: [
@@ -126,7 +150,7 @@ export const NICHES: Niche[] = [
     faq: [
       { q: "Un site peut-il remplacer les plateformes de réservation ?", a: "Pas forcément, et ce n'est pas le but. Les plateformes restent utiles pour être découvert. Votre site sert à recevoir des réservations directes, sans commission, notamment de vos anciens hôtes et des personnes qui vous recommandent." },
       { q: "Peut-on afficher mes disponibilités ?", a: "Oui. Selon votre organisation, on peut afficher un calendrier de disponibilités ou simplement recevoir des demandes de réservation que vous confirmez." },
-      { q: "Combien coûte un site pour un gîte ?", a: "À partir de 490 € pour un site vitrine de 5 pages maximum, livré en 5 jours ouvrés. Les options (langues, calendrier) sont chiffrées dans le devis." },
+      { q: "Combien coûte un site pour un gîte ?", a: `À partir de ${OFFER.price} € pour un site vitrine de 5 pages maximum, livré en 5 jours ouvrés. Les options (langues, calendrier) sont chiffrées dans le devis.` },
     ],
   },
   {
@@ -136,7 +160,7 @@ export const NICHES: Niche[] = [
     h1: "Création de site internet pour thérapeutes indépendants",
     metaTitle: "Création de site internet pour thérapeute | Perry Doyigbe",
     metaDescription:
-      "Site pour ostéopathe, naturopathe, sophrologue ou coach : votre pratique, vos tarifs, la prise de rendez-vous. Livré en 5 jours, dès 490 €.",
+      `Site pour ostéopathe, naturopathe, sophrologue ou coach : votre pratique, vos tarifs, la prise de rendez-vous. Livré en 5 jours, dès ${OFFER.price} €.`,
     pitch: "Avant de prendre rendez-vous, un patient veut comprendre votre approche et se sentir en confiance. Votre site fait ce travail pour vous, à toute heure.",
     examples: "ostéopathes, naturopathes, sophrologues, réflexologues, coachs, praticiens en bien-être",
     problems: [
@@ -153,7 +177,7 @@ export const NICHES: Niche[] = [
     faq: [
       { q: "Mon site peut-il se connecter à mon agenda en ligne ?", a: "Oui. Si vous utilisez déjà un outil de prise de rendez-vous, j'y relie le site. Sinon, je mets en place un formulaire de demande simple." },
       { q: "Que peut-on écrire sur un site de thérapeute ?", a: "On présente votre pratique, votre formation et le déroulé des séances, de façon factuelle. Je veille à éviter les promesses de résultats, qui posent problème pour les pratiques de bien-être." },
-      { q: "Combien coûte un site pour un thérapeute ?", a: "À partir de 490 € pour un site vitrine de 5 pages maximum, livré en 5 jours ouvrés." },
+      { q: "Combien coûte un site pour un thérapeute ?", a: `À partir de ${OFFER.price} € pour un site vitrine de 5 pages maximum, livré en 5 jours ouvrés.` },
     ],
   },
 ];
@@ -170,11 +194,15 @@ export type Project = {
   work: string[];
   stack: string[];
   role: string;
+  category: string;
+  tint: string;
 };
 
 export const PROJECTS: Project[] = [
   {
     slug: "comptoir-darna",
+    category: "Site web",
+    tint: "#f4d9c6",
     name: "Comptoir Darna",
     kind: "Restaurant et spectacle",
     place: "Marrakech",
@@ -188,6 +216,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "orchid-island",
+    category: "Plateforme web",
+    tint: "#d8e6dc",
     name: "Orchid Island",
     kind: "Agence immobilière",
     place: "Marrakech",
@@ -201,6 +231,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "paracado",
+    category: "Boutique en ligne",
+    tint: "#f3d6e0",
     name: "ParaCado",
     kind: "Boutique en ligne",
     url: "https://paracado.com/",
@@ -213,6 +245,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "planet-technologies",
+    category: "Site et boutique",
+    tint: "#d6dff5",
     name: "Planet Technologies",
     kind: "Site vitrine et boutique",
     url: "https://planet-technologies-v1yb.vercel.app/",
@@ -225,6 +259,8 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "sihati-fi-dar",
+    category: "Application web",
+    tint: "#d9eef0",
     name: "Sihati Fi Dar",
     kind: "Application de téléconsultation",
     image: "https://res.cloudinary.com/djvqjz65z/image/upload/q_auto/f_auto,w_1400/v1780094109/Capture_d_%C3%A9cran_2026-05-29_141010_gy8940.png",
@@ -250,8 +286,10 @@ export const SKILLS = [
 
 export const GENERAL_FAQ = [
   { q: "Où êtes-vous basé ?", a: "Je suis basé au Maroc et je travaille entièrement à distance, avec des clients en France, en Belgique, en Suisse, au Maroc et en Afrique de l'Ouest. Tout se fait par téléphone, visio et email." },
-  { q: "Combien de temps faut-il pour avoir mon site ?", a: "5 jours ouvrés après réception de vos textes et photos. Si vous n'avez pas de textes, je les rédige à partir d'un appel de 15 minutes." },
-  { q: "Combien coûte un site ?", a: "Mon offre de site vitrine commence à 490 €. Le prix exact est fixé dans le devis, avant de commencer. Paiement : 50 % à la commande, 50 % à la livraison." },
-  { q: "Est-ce que je pourrai modifier mon site ?", a: "Oui. Avec la maintenance à 29 € par mois, je fais vos petites modifications. Si vous préférez modifier vous-même, je peux construire le site sous WordPress." },
+  { q: "Quels types de projets réalisez-vous ?", a: "Des sites vitrines, des boutiques en ligne et des applications web sur mesure : espaces clients, tableaux de bord, outils internes ou plateformes SaaS. Je suis spécialisé dans les sites pour artisans du bâtiment, gîtes et chambres d'hôtes, et thérapeutes indépendants." },
+  { q: "Combien de temps faut-il pour avoir mon site ?", a: "Pour un site vitrine, 5 jours ouvrés après réception de vos textes et photos. Pour une boutique ou une application, le délai est fixé dans le devis, selon les fonctionnalités." },
+  { q: "Développez-vous des applications mobiles ?", a: "Pas pour le moment. Je développe des applications web, qui s'utilisent depuis le navigateur d'un téléphone, d'une tablette ou d'un ordinateur." },
+  { q: "Combien coûte un site ?", a: `Un site vitrine commence à ${OFFER.price} €. Les boutiques et les applications sont chiffrées sur devis. Le prix exact est fixé dans le devis, avant de commencer. Paiement : 50 % à la commande, 50 % à la livraison.` },
+  { q: "Est-ce que je pourrai modifier mon site ?", a: `Oui. Avec la maintenance à ${OFFER.maintenance.price} € par mois (ou ${OFFER.maintenance.yearPrice} € par an), je fais vos petites modifications. Si vous préférez modifier vous-même, je peux construire le site sous WordPress.` },
   { q: "Le site m'appartient-il ?", a: "Oui. Le nom de domaine est à votre nom et le contenu vous appartient. Si vous arrêtez la maintenance, je vous remets tous les fichiers." },
 ];

@@ -2,30 +2,39 @@
 import { SITE, OFFER } from "../data/site";
 interface Props { title?: string; text?: string }
 const {
-  title = "Parlons de votre site",
-  text = `Un appel de 15 minutes pour comprendre votre activité. Vous repartez avec une idée claire du site, du prix et du délai, sans engagement.`,
+  title = "Parlons de votre projet",
+  text = "Un premier appel gratuit pour comprendre votre besoin. Vous repartez avec une idée claire de la solution, du prix et du délai, sans engagement.",
 } = Astro.props;
 const bookHref = SITE.bookingUrl || "/contact";
 ---
-<section class="cta" aria-labelledby="cta-title">
-  <div class="wrap inner">
-    <div>
+<section class="cta-wrap" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta">
+      <div class="glow" aria-hidden="true"></div>
       <h2 id="cta-title">{title}</h2>
       <p class="lead">{text}</p>
-    </div>
-    <div class="actions">
-      <a class="btn btn-signal" href={bookHref}>Réserver un appel</a>
-      <p class="muted small">Site vitrine {OFFER.priceLabel}, livré en {OFFER.delay}.</p>
+      <div class="actions">
+        <a class="btn btn-accent" href={bookHref}>Réserver un appel gratuit</a>
+        <a class="btn ghost" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </div>
+      <p class="note">Site vitrine {OFFER.priceLabel}. Boutiques et applications sur devis.</p>
     </div>
   </div>
 </section>
 
 <style>
-  .cta { background: var(--cobalt); color: #fff; padding-block: clamp(3.5rem, 8vw, 6rem); }
+  .cta-wrap { padding-block: clamp(2rem, 6vw, 4rem); }
+  .cta {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: grid; gap: 1.1rem; justify-items: center; text-align: center;
+    padding: clamp(3rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
+    border-radius: 32px; background: var(--ink); color: #fff;
+  }
+  .glow { position: absolute; inset: -40% -10% auto; height: 120%; z-index: -1; background: radial-gradient(50% 50% at 50% 50%, rgba(58, 47, 245, 0.55), transparent 70%); }
   .cta h2 { color: #fff; }
-  .cta .lead { color: #dfe5ff; margin-top: 1rem; }
-  .inner { display: grid; gap: 2rem; align-items: end; }
-  @media (min-width: 52rem) { .inner { grid-template-columns: 1.6fr 1fr; } }
-  .actions { display: grid; gap: .8rem; justify-items: start; }
-  .small { font-size: .95rem; color: #dfe5ff; }
+  .cta .lead { color: #c5c9d6; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: .5rem; }
+  .ghost { background: rgba(255, 255, 255, 0.1); }
+  @media (hover: hover) and (pointer: fine) { .ghost:hover { background: rgba(255, 255, 255, 0.18); } }
+  .note { font-size: .9rem; color: #9ea3b2; }
 </style>

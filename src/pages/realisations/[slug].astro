@@ -31,13 +31,13 @@ const work = {
   description={desc}
   path={path}
   ogImage={p.image}
-  jsonld={[work, breadcrumb([{ name: "Accueil", path: "/" }, { name: "Réalisations", path: "/realisations" }, { name: p.name, path }])]}
+  jsonld={[work, breadcrumb([{ name: "Accueil", path: "/" }, { name: "Projets", path: "/realisations" }, { name: p.name, path }])]}
 >
   <article>
     <header class="hero">
       <div class="wrap">
         <nav class="breadcrumb" aria-label="Fil d'Ariane">
-          <ol><li><a href="/">Accueil</a></li><li><a href="/realisations">Réalisations</a></li><li aria-current="page">{p.name}</li></ol>
+          <ol><li><a href="/">Accueil</a></li><li><a href="/realisations">Projets</a></li><li aria-current="page">{p.name}</li></ol>
         </nav>
         <h1>{p.name}</h1>
         <p class="lead">{p.summary}</p>
@@ -45,7 +45,7 @@ const work = {
     </header>
 
     <div class="wrap">
-      <figure class="shot"><img src={p.image} alt={`Page d'accueil du site ${p.name}`} width="1400" height="875" /></figure>
+      <figure class="shot" style={`--tint:${p.tint}`}><div class="win"><img src={p.image} alt={`Page d'accueil du site ${p.name}`} width="1400" height="875" /></div></figure>
     </div>
 
     <section class="section">
@@ -66,9 +66,9 @@ const work = {
       </div>
     </section>
 
-    <nav class="section next" aria-label="Réalisation suivante">
+    <nav class="section next" aria-label="Projet suivant">
       <div class="wrap">
-        <p class="muted">Réalisation suivante</p>
+        <p class="muted">Projet suivant</p>
         <a class="next-link" href={`/realisations/${next.slug}`}>{next.name}</a>
       </div>
     </nav>
@@ -79,16 +79,17 @@ const work = {
 <style>
   .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
   .hero .wrap { display: grid; gap: 1.2rem; }
-  .shot { margin: 0; border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; background: var(--white); box-shadow: 8px 8px 0 var(--ink); }
+  .shot { margin: 0; border-radius: 28px; padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 5vw, 4rem) 0; overflow: hidden; background: radial-gradient(120% 90% at 10% 0%, rgba(255,255,255,.75), transparent 55%), var(--tint); }
+  .win { border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 24px 50px -20px rgba(21,23,28,.4); }
   .shot img { width: 100%; }
   .layout { display: grid; gap: 3rem; }
   @media (min-width: 52rem) { .layout { grid-template-columns: 18rem 1fr; } }
-  .meta { margin: 0; display: grid; gap: 1rem; align-content: start; border-top: 2px solid var(--ink); padding-top: 1rem; }
-  .meta dt { font-weight: 700; font-stretch: 112%; }
+  .meta { margin: 0; display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+  .meta dt { font-weight: 700; }
   .meta dd { margin: .2rem 0 0; color: var(--muted); }
   .story { display: grid; gap: 1rem; max-width: 42rem; }
   .story h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: .5rem; }
   .next .wrap { display: grid; gap: .3rem; }
-  .next-link { font-stretch: 125%; font-weight: 800; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
-  .next-link:hover { color: var(--cobalt); }
+  .next-link { font-weight: 750; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  @media (hover: hover) and (pointer: fine) { .next-link:hover { color: var(--accent); } }
 </style>
