@@ -1,0 +1,95 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { PROJECTS, type Project } from "../../data/site";
+import { breadcrumb } from "../../data/schema";
+import { SITE } from "../../data/site";
+
+export function getStaticPaths() {
+  return PROJECTS.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const path = `/realisations/${p.slug}`;
+const i = PROJECTS.findIndex((x) => x.slug === p.slug);
+const next = PROJECTS[(i + 1) % PROJECTS.length];
+const full = `${p.summary} ${p.role}. Technologies : ${p.stack.join(", ")}.`;
+const desc = full.length <= 160 ? full : `${p.summary} ${p.role}.`;
+const work = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: p.name,
+  description: p.summary,
+  url: `${SITE.url}${path}`,
+  image: p.image,
+  creator: { "@id": `${SITE.url}/#perry` },
+  ...(p.url ? { sameAs: p.url } : {}),
+  keywords: p.stack.join(", "),
+};
+---
+<Base
+  title={`${p.name} : ${p.kind.toLowerCase()} | Perry Doyigbe`}
+  description={desc}
+  path={path}
+  ogImage={p.image}
+  jsonld={[work, breadcrumb([{ name: "Accueil", path: "/" }, { name: "Projets", path: "/realisations" }, { name: p.name, path }])]}
+>
+  <article>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <ol><li><a href="/">Accueil</a></li><li><a href="/realisations">Projets</a></li><li aria-current="page">{p.name}</li></ol>
+        </nav>
+        <h1>{p.name}</h1>
+        <p class="lead">{p.summary}</p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="shot" style={`--tint:${p.tint}`}><div class="win"><img src={p.image} alt={`Page d'accueil du site ${p.name}`} width="1400" height="875" /></div></figure>
+    </div>
+
+    <section class="section">
+      <div class="wrap layout">
+        <dl class="meta">
+          <div><dt>Type</dt><dd>{p.kind}</dd></div>
+          {p.place && <div><dt>Lieu</dt><dd>{p.place}</dd></div>}
+          <div><dt>Mon rôle</dt><dd>{p.role}</dd></div>
+          <div><dt>Technologies</dt><dd><ul class="tags">{p.stack.map((s) => <li>{s}</li>)}</ul></dd></div>
+          {p.url && <div><dt>En ligne</dt><dd><a href={p.url} rel="noopener" target="_blank">Voir le site</a></dd></div>}
+        </dl>
+        <div class="story">
+          <h2>Le besoin</h2>
+          <p>{p.context}</p>
+          <h2>Ce que j'ai réalisé</h2>
+          <ul class="checks">{p.work.map((w) => <li>{w}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="section next" aria-label="Projet suivant">
+      <div class="wrap">
+        <p class="muted">Projet suivant</p>
+        <a class="next-link" href={`/realisations/${next.slug}`}>{next.name}</a>
+      </div>
+    </nav>
+  </article>
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem) 2rem; }
+  .hero .wrap { display: grid; gap: 1.2rem; }
+  .shot { margin: 0; border-radius: 28px; padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 5vw, 4rem) 0; overflow: hidden; background: radial-gradient(120% 90% at 10% 0%, rgba(255,255,255,.75), transparent 55%), var(--tint); }
+  .win { border-radius: 14px 14px 0 0; overflow: hidden; box-shadow: 0 24px 50px -20px rgba(21,23,28,.4); }
+  .shot img { width: 100%; }
+  .layout { display: grid; gap: 3rem; }
+  @media (min-width: 52rem) { .layout { grid-template-columns: 18rem 1fr; } }
+  .meta { margin: 0; display: grid; gap: 1rem; align-content: start; padding: 1.5rem; border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); }
+  .meta dt { font-weight: 700; }
+  .meta dd { margin: .2rem 0 0; color: var(--muted); }
+  .story { display: grid; gap: 1rem; max-width: 42rem; }
+  .story h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: .5rem; }
+  .next .wrap { display: grid; gap: .3rem; }
+  .next-link { font-weight: 750; font-size: clamp(1.8rem, 4vw, 3rem); color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  @media (hover: hover) and (pointer: fine) { .next-link:hover { color: var(--accent); } }
+</style>

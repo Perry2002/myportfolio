@@ -1,0 +1,77 @@
+---
+import Base from "../layouts/Base.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE, EDUCATION, SKILLS } from "../data/site";
+import { breadcrumb } from "../data/schema";
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: { "@id": `${SITE.url}/#perry` },
+  url: `${SITE.url}/a-propos`,
+  name: "À propos de Perry Doyigbe",
+};
+---
+<Base
+  title="À propos : Perry Doyigbe, développeur web freelance | Parcours et CV"
+  description="Perry Doyigbe, développeur web full stack freelance. Sites, boutiques et applications web. Parcours, formation, compétences et CV à télécharger."
+  path="/a-propos"
+  jsonld={[profile, breadcrumb([{ name: "Accueil", path: "/" }, { name: "À propos", path: "/a-propos" }])]}
+>
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="text">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><ol><li><a href="/">Accueil</a></li><li aria-current="page">À propos</li></ol></nav>
+        <h1>Bonjour, je suis Perry</h1>
+        <p class="lead">Développeur web full stack freelance.</p>
+        <p>
+          Je conçois et développe des sites vitrines, des boutiques en ligne et des applications web sur mesure :
+          un site pour un restaurant-spectacle, une plateforme immobilière refaite de A à Z, une parapharmacie en ligne,
+          une application de téléconsultation menée en équipe. Je suis aussi spécialisé dans les sites pour les artisans,
+          les propriétaires de gîtes et les thérapeutes.
+        </p>
+        <p>
+          Ma façon de travailler est simple : je comprends votre métier, je vous montre une maquette, je fixe un prix,
+          et je livre un projet rapide, clair et bien référencé. Vous avez un seul interlocuteur, du premier appel à la mise en ligne.
+        </p>
+        <p class="actions">
+          <a class="btn btn-accent" href={SITE.bookingUrl || "/contact"}>Réserver un appel</a>
+          <a class="btn btn-ghost" href={SITE.cv} download>Télécharger mon CV (PDF)</a>
+        </p>
+      </div>
+      <picture><source srcset="/perry-doyigbe.webp" type="image/webp" /><img class="photo" src={SITE.photo} alt="Portrait de Perry Doyigbe" width="800" height="1000" loading="eager" /></picture>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="formation">
+    <div class="wrap">
+      <div class="section-head"><h2 id="formation">Formation</h2></div>
+      <ol class="stack">
+        {EDUCATION.map((e) => <li class="card"><h3>{e.title}</h3><p class="muted">{e.school}, {e.period}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="competences">
+    <div class="wrap">
+      <div class="section-head"><h2 id="competences">Compétences</h2></div>
+      <ul class="stack">
+        {SKILLS.map((s) => <li class="card"><h3>{s.title}</h3><ul class="tags">{s.items.map((i) => <li>{i}</li>)}</ul></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .grid { display: grid; gap: 2.5rem; align-items: start; }
+  @media (min-width: 52rem) { .grid { grid-template-columns: 1.5fr 1fr; gap: 4rem; } }
+  .text { display: grid; gap: 1.2rem; max-width: 42rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: .5rem; }
+  .photo { width: 100%; max-width: 26rem; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lg); }
+  .stack { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .stack li { padding: 1.3rem 1.5rem; display: grid; gap: .5rem; }
+  @media (min-width: 48rem) { .stack li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem; align-items: baseline; } }
+  .stack .tags li { padding: .2rem .7rem; display: block; }
+</style>

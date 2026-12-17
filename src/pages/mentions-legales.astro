@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+// À compléter dès l'inscription au registre de l'auto-entrepreneur (numéro, adresse professionnelle).
+---
+<Base title="Mentions légales | Perry Doyigbe" description="Mentions légales et politique de confidentialité du site perrydoyigbe.com." path="/mentions-legales">
+  <section class="section">
+    <div class="wrap measure prose">
+      <h1>Mentions légales</h1>
+
+      <h2>Éditeur du site</h2>
+      <p>{SITE.name}, développeur web, auto-entrepreneur (Maroc).</p>
+      <p>Numéro d'inscription : <em>en cours</em>. Contact : <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+      <h2>Hébergement</h2>
+      <p>Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.</p>
+
+      <h2>Données personnelles</h2>
+      <p>
+        Les informations envoyées par le formulaire de contact (nom, email, message) servent uniquement à répondre à votre demande.
+        Elles ne sont ni vendues ni transmises à des tiers, et sont supprimées sur simple demande à {SITE.email}.
+      </p>
+      <p>
+        Le site utilise une mesure d'audience anonyme (Vercel Analytics), sans cookie publicitaire ni suivi d'un site à l'autre.
+      </p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>Les textes et le design de ce site sont la propriété de {SITE.name}. Les sites présentés dans les réalisations et leurs contenus restent la propriété de leurs clients respectifs.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose { display: grid; gap: 1rem; }
+  .prose h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin-bottom: 1rem; }
+  .prose h2 { font-size: 1.5rem; margin-top: 1.5rem; }
+</style>

@@ -1,0 +1,48 @@
+---
+// Carte de projet : capture du site dans une fenêtre de navigateur, posée sur la teinte du projet.
+import type { Project } from "../data/site";
+interface Props { project: Project; index: number; headingLevel?: "h2" | "h3" }
+const { project: p, index, headingLevel = "h3" } = Astro.props;
+const H = headingLevel;
+const host = p.url ? new URL(p.url).hostname.replace(/^www\./, "") : p.name.toLowerCase().replace(/\s+/g, "-");
+---
+<article class="project">
+  <a class="stage" href={`/realisations/${p.slug}`} style={`--tint:${p.tint}`} tabindex="-1" aria-hidden="true">
+    <div class="window">
+      <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="host">{host}</span></div>
+      <img src={p.image} alt="" loading={index < 2 ? "eager" : "lazy"} width="1400" height="875" decoding="async" />
+    </div>
+  </a>
+  <div class="info">
+    <p class="cat">{p.category}</p>
+    <H class="name"><a href={`/realisations/${p.slug}`}>{p.name}</a></H>
+    <p class="muted">{p.summary}</p>
+    <a class="more" href={`/realisations/${p.slug}`} aria-label={`Voir le projet ${p.name}`}>Voir le projet</a>
+  </div>
+</article>
+
+<style>
+  .project { display: grid; gap: 1.25rem; align-content: start; padding: .75rem .75rem 1.5rem; border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); }
+  .stage {
+    display: block; text-decoration: none; aspect-ratio: 16 / 11; border-radius: 20px; overflow: hidden; position: relative;
+    background: radial-gradient(120% 90% at 10% 0%, rgba(255, 255, 255, 0.75), transparent 55%), var(--tint);
+    padding: clamp(1rem, 4%, 1.75rem) clamp(1rem, 6%, 2.25rem) 0;
+  }
+  .window {
+    height: 100%; border-radius: 12px 12px 0 0; overflow: hidden; background: #fff;
+    box-shadow: 0 0 0 1px rgba(21, 23, 28, 0.06), 0 20px 40px -18px rgba(21, 23, 28, 0.35);
+    transform: translateY(6px); transition: transform 400ms var(--ease-out);
+  }
+  .chrome { display: flex; align-items: center; gap: .75rem; height: 1.9rem; padding: 0 .75rem; box-shadow: 0 1px 0 var(--line); font-size: .72rem; color: var(--muted); }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #e2e2de; }
+  .host { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .window img { width: 100%; height: calc(100% - 1.9rem); object-fit: cover; object-position: top; }
+  @media (hover: hover) and (pointer: fine) { .project:hover .window { transform: translateY(0); } }
+  .info { display: grid; gap: .55rem; padding-inline: .75rem; }
+  .cat { justify-self: start; font-size: .82rem; font-weight: 650; color: var(--accent-ink); background: var(--accent-soft); padding: .2rem .65rem; border-radius: 999px; }
+  .name { font-size: 1.45rem; letter-spacing: -0.025em; }
+  .name a { color: var(--ink); text-decoration: none; }
+  .more { font-weight: 650; text-decoration: none; justify-self: start; margin-top: .25rem; }
+  @media (hover: hover) and (pointer: fine) { .more:hover { text-decoration: underline; } }
+</style>

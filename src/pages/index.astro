@@ -1,0 +1,213 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectRow from "../components/ProjectRow.astro";
+import Faq from "../components/Faq.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { SITE, OFFER, SERVICES, STEPS, NICHES, PROJECTS, SKILLS, GENERAL_FAQ } from "../data/site";
+import { service, faq } from "../data/schema";
+
+const bookHref = SITE.bookingUrl || "/contact";
+const featured = PROJECTS.slice(0, 4);
+const tools = SKILLS.flatMap((s) => s.items).filter((t) => !["Git / GitHub", "Agile / Scrum", "Référencement (SEO)"].includes(t));
+---
+<Base
+  title="Perry Doyigbe, développeur web freelance : sites et applications"
+  description={`Développeur web freelance : sites vitrines, boutiques en ligne et applications web sur mesure, rapides et bien référencés. Site vitrine dès ${OFFER.price} €.`}
+  path="/"
+  jsonld={[service(), faq(GENERAL_FAQ)]}
+>
+  <section class="hero">
+    <div class="orb a" aria-hidden="true"></div>
+    <div class="orb b" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="pill rise" style="--i:0"><span class="dot" aria-hidden="true"></span>Développeur web freelance</p>
+      <h1 class="rise" style="--i:1">Sites web, boutiques en ligne et applications web sur mesure.</h1>
+      <p class="lead rise" style="--i:2">
+        Je suis Perry Doyigbe. Je conçois et développe des sites rapides, bien référencés et faits pour durer,
+        du site vitrine à la plateforme complète.
+      </p>
+      <div class="actions rise" style="--i:3">
+        <a class="btn btn-accent" href={bookHref}>Réserver un appel gratuit</a>
+        <a class="btn btn-ghost" href="#projets">Voir les projets</a>
+      </div>
+      <div class="tools rise" style="--i:4">
+        <p class="muted">Les outils que j'utilise</p>
+        <ul>{tools.map((t) => <li>{t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight" id="projets" aria-labelledby="projets-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projets-title">Projets récents</h2>
+        <p class="lead">Restaurant, immobilier, commerce en ligne, santé : des projets conçus et développés de bout en bout.</p>
+      </div>
+      <div class="grid2">
+        {featured.map((p, i) => <ProjectRow project={p} index={i} />)}
+      </div>
+      <p class="all"><a class="btn btn-ghost" href="/realisations">Tous les projets</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="services-title">Ce que je construis</h2>
+        <p class="lead">Un seul interlocuteur, de la maquette à la mise en ligne. Le prix est fixé dans le devis, avant de commencer.</p>
+      </div>
+      <ul class="services">
+        {SERVICES.map((s) => (
+          <li class="card">
+            <h3>{s.title}</h3>
+            <p class="muted">{s.text}</p>
+            <ul class="checks">{s.points.map((pt) => <li>{pt}</li>)}</ul>
+            <p class="price num">{s.price}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section specialties" aria-labelledby="spec-title">
+    <div class="wrap">
+      <div class="spec card">
+        <div class="section-head">
+          <h2 id="spec-title">Spécialisé dans trois métiers</h2>
+          <p class="lead">Je connais les attentes de leurs clients. Chaque site part de ce qu'ils cherchent vraiment.</p>
+        </div>
+        <ul class="niches">
+          {NICHES.map((n) => (
+            <li>
+              <a href={`/${n.slug}`}>
+                <h3>{n.short}</h3>
+                <p class="muted">{n.pitch}</p>
+                <span class="go">Site pour {n.title.toLowerCase()}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="methode" aria-labelledby="methode-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="methode-title">Comment ça se passe</h2>
+        <p class="lead">Quatre étapes, sans surprise sur le prix ni sur le délai.</p>
+      </div>
+      <ol class="steps">
+        {STEPS.map((s, i) => (
+          <li class="card">
+            <div class="progress" aria-hidden="true">{STEPS.map((_, j) => <span class:list={{ on: j <= i }} />)}</div>
+            <p class="step num">Étape {i + 1} sur {STEPS.length}</p>
+            <h3>{s.title}</h3>
+            <p class="muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="tarifs" aria-labelledby="tarifs-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="tarifs-title">Tarifs</h2>
+        <p class="lead">Un prix de départ clair pour les sites vitrines. Les boutiques et les applications sont chiffrées sur devis.</p>
+      </div>
+      <div class="prices">
+        <div class="card main">
+          <h3>{OFFER.name}</h3>
+          <p class="big num">{OFFER.price} €<small>à partir de</small></p>
+          <p class="muted">Livré en {OFFER.delay}, {OFFER.delayNote}.</p>
+          <ul class="checks">{OFFER.includes.map((i) => <li>{i}</li>)}</ul>
+          <p class="muted small">Paiement : {OFFER.payment}.</p>
+          <a class="btn btn-accent" href={bookHref}>Demander mon devis</a>
+        </div>
+        <div class="card side">
+          <h3>{OFFER.maintenance.name}</h3>
+          <p class="big num">{OFFER.maintenance.price} €<small>par mois</small></p>
+          <p class="muted">{OFFER.maintenance.yearLabel[0].toUpperCase() + OFFER.maintenance.yearLabel.slice(1)}.</p>
+          <ul class="checks">{OFFER.maintenance.includes.map((i) => <li>{i}</li>)}</ul>
+          <p class="muted small">Sans engagement de durée. Le site et le nom de domaine restent à vous.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="moi-title">
+    <div class="wrap">
+      <div class="me card">
+        <picture><source srcset="/perry-doyigbe.webp" type="image/webp" /><img src={SITE.photo} alt="Portrait de Perry Doyigbe" width="800" height="1000" loading="lazy" decoding="async" /></picture>
+        <div class="me-text">
+          <h2 id="moi-title">Un développeur, du début à la fin</h2>
+          <p class="lead">
+            Développeur full stack, je travaille à distance avec des clients en Europe et en Afrique.
+            Vous parlez toujours à la personne qui conçoit et code votre projet.
+          </p>
+          <a class="btn btn-ghost" href="/a-propos">Mon parcours et mon CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={GENERAL_FAQ} />
+  <CtaBand />
+</Base>
+
+<style>
+  .hero { position: relative; overflow: hidden; padding-block: clamp(4rem, 10vw, 7.5rem) clamp(3rem, 6vw, 4.5rem); }
+  .orb { position: absolute; border-radius: 50%; filter: blur(60px); pointer-events: none; }
+  .orb.a { width: 42rem; height: 42rem; left: -14rem; top: -18rem; background: radial-gradient(circle, rgba(58, 47, 245, 0.18), transparent 65%); }
+  .orb.b { width: 38rem; height: 38rem; right: -12rem; top: -6rem; background: radial-gradient(circle, rgba(255, 190, 150, 0.35), transparent 65%); }
+  .hero-in { position: relative; display: grid; justify-items: center; text-align: center; gap: 1.5rem; }
+  .hero h1 { max-width: 15ch; }
+  .hero .lead { max-width: 36rem; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+  .tools { margin-top: clamp(1.5rem, 4vw, 3rem); display: grid; gap: .9rem; justify-items: center; }
+  .tools p { font-size: .9rem; }
+  .tools ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.6rem; max-width: 46rem; }
+  .tools li { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; color: #6a6e79; }
+
+  .tight { padding-top: clamp(2rem, 4vw, 3rem); }
+  .grid2 { display: grid; gap: 1.25rem; }
+  @media (min-width: 52rem) { .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; } }
+  .all { margin-top: 2.5rem; text-align: center; }
+
+  .services { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 56rem) { .services { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .services > li { padding: 1.75rem; display: grid; gap: 1rem; align-content: start; grid-template-rows: auto auto 1fr auto; }
+  .price { font-weight: 750; font-size: 1.3rem; letter-spacing: -0.02em; padding-top: 1rem; box-shadow: 0 -1px 0 var(--line); }
+
+  .spec { padding: clamp(1.75rem, 5vw, 3.5rem); background: linear-gradient(160deg, var(--accent-soft), var(--surface) 60%); }
+  .niches { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 56rem) { .niches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .niches a { display: grid; gap: .6rem; height: 100%; padding: 1.4rem; border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); color: var(--ink); text-decoration: none; transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+  .niches a:active { transform: scale(0.98); }
+  @media (hover: hover) and (pointer: fine) { .niches a:hover { color: var(--ink); transform: translateY(-2px); box-shadow: var(--shadow-lg); } }
+  .go { font-weight: 650; color: var(--accent); }
+
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 66rem) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .steps li { padding: 1.5rem; display: grid; gap: .6rem; align-content: start; }
+  .progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: .4rem; }
+  .progress span { height: 4px; border-radius: 4px; background: var(--bg); }
+  .progress span.on { background: var(--accent); }
+  .step { font-size: .85rem; font-weight: 650; color: var(--accent-ink); }
+
+  .prices { display: grid; gap: 1.25rem; align-items: start; }
+  @media (min-width: 52rem) { .prices { grid-template-columns: 1.3fr 1fr; } }
+  .prices .card { padding: clamp(1.75rem, 4vw, 2.5rem); display: grid; gap: 1rem; }
+  .main { box-shadow: 0 0 0 2px var(--accent), var(--shadow-lg) !important; }
+  .big { font-weight: 750; font-size: clamp(2.6rem, 5vw, 3.6rem); letter-spacing: -0.04em; line-height: 1; display: flex; align-items: baseline; gap: .6rem; }
+  .big small { font-size: 1rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  .small { font-size: .95rem; }
+  .main .btn { justify-self: start; margin-top: .4rem; }
+
+  .me { display: grid; gap: 2rem; align-items: center; padding: clamp(1rem, 3vw, 1.5rem); }
+  @media (min-width: 52rem) { .me { grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: 3rem; } }
+  .me img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+  .me-text { display: grid; gap: 1.2rem; justify-items: start; padding: 0 .5rem .5rem; }
+</style>
