@@ -61,7 +61,7 @@ export const SERVICES = [
     title: "Sites vitrines",
     text: "Un site clair et rapide qui présente votre activité et transforme les visites en appels et en demandes de devis.",
     price: `dès ${OFFER.price} €`,
-    points: ["Jusqu'à 5 pages", "Formulaire de contact ou de devis", "Livré en 5 jours ouvrés"],
+    points: ["Jusqu'à 5 pages", "Formulaire de contact ou de devis", "Optimisation SEO locale de base", "Livré en 5 jours ouvrés"],
   },
   {
     title: "Boutiques en ligne",
@@ -288,7 +288,6 @@ export const GENERAL_FAQ = [
   { q: "Où êtes-vous basé ?", a: "Je suis basé au Maroc et je travaille entièrement à distance, avec des clients en France, en Belgique, en Suisse, au Maroc et en Afrique de l'Ouest. Tout se fait par téléphone, visio et email." },
   { q: "Quels types de projets réalisez-vous ?", a: "Des sites vitrines, des boutiques en ligne et des applications web sur mesure : espaces clients, tableaux de bord, outils internes ou plateformes SaaS. Je suis spécialisé dans les sites pour artisans du bâtiment, gîtes et chambres d'hôtes, et thérapeutes indépendants." },
   { q: "Combien de temps faut-il pour avoir mon site ?", a: "Pour un site vitrine, 5 jours ouvrés après réception de vos textes et photos. Pour une boutique ou une application, le délai est fixé dans le devis, selon les fonctionnalités." },
-  { q: "Développez-vous des applications mobiles ?", a: "Pas pour le moment. Je développe des applications web, qui s'utilisent depuis le navigateur d'un téléphone, d'une tablette ou d'un ordinateur." },
   { q: "Combien coûte un site ?", a: `Un site vitrine commence à ${OFFER.price} €. Les boutiques et les applications sont chiffrées sur devis. Le prix exact est fixé dans le devis, avant de commencer. Paiement : 50 % à la commande, 50 % à la livraison.` },
   { q: "Est-ce que je pourrai modifier mon site ?", a: `Oui. Avec la maintenance à ${OFFER.maintenance.price} € par mois (ou ${OFFER.maintenance.yearPrice} € par an), je fais vos petites modifications. Si vous préférez modifier vous-même, je peux construire le site sous WordPress.` },
   { q: "Le site m'appartient-il ?", a: "Oui. Le nom de domaine est à votre nom et le contenu vous appartient. Si vous arrêtez la maintenance, je vous remets tous les fichiers." },
