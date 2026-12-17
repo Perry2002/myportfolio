@@ -43,5 +43,5 @@ sur Google (SEO) et par les assistants IA (GEO). Il sert aussi de CV (page /a-pr
 
 - `SITE.bookingUrl` dans `src/data/site.ts` : lien Cal.com de prise de rendez-vous.
 - Mentions légales : numéro d'auto-entrepreneur.
-- Adresse `perry@perrydoyigbe.com` à créer (boîte mail du domaine).
+- Adresse `contact@perrydoyigbe.com` : boîte mail LWS (Mail Standard), DNS chez LWS.
 - Projet YOULIDA : à présenter si Perry fournit une description.

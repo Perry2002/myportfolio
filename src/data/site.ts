@@ -8,7 +8,7 @@ export const SITE = {
   tagline: "Sites web, boutiques en ligne et applications web sur mesure",
   description:
     "Perry Doyigbe, développeur web freelance. Je conçois et développe des sites web, des boutiques en ligne et des applications web sur mesure, rapides et bien référencés. Spécialisé dans les sites pour artisans, gîtes et thérapeutes.",
-  email: "perry@perrydoyigbe.com",
+  email: "contact@perrydoyigbe.com",
   // Lien de prise de rendez-vous (Cal.com). Vide = le bouton ouvre la page contact.
   bookingUrl: "",
   location: "Maroc",
