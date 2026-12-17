@@ -33,7 +33,9 @@ const bookHref = SITE.bookingUrl || "/contact";
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content={SITE.name} />
     <meta name="theme-color" content="#f7f5f1" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content="website" />
@@ -50,7 +52,7 @@ const bookHref = SITE.bookingUrl || "/contact";
     <a class="skip" href="#contenu">Aller au contenu</a>
     <header class="site-header">
       <div class="bar">
-        <a class="wordmark" href="/" aria-label={`${SITE.name}, accueil`}><span class="mark" aria-hidden="true">P</span>Perry Doyigbe</a>
+        <a class="wordmark" href="/" aria-label={`${SITE.name}, accueil`}><img class="mark" src="/favicon.svg" alt="" width="32" height="32" />Perry Doyigbe</a>
         <nav class="links" aria-label="Navigation principale">
           <ul>
             {nav.map((n) => <li><a href={n.href} aria-current={path.startsWith(n.href) && !n.href.includes("#") ? "page" : undefined}>{n.label}</a></li>)}
@@ -118,7 +120,7 @@ const bookHref = SITE.bookingUrl || "/contact";
     box-shadow: 0 0 0 1px rgba(21, 23, 28, 0.06), 0 10px 30px -12px rgba(21, 23, 28, 0.18);
   }
   .wordmark { white-space: nowrap; display: inline-flex; align-items: center; gap: .6rem; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; margin-right: auto; }
-  .mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 10px; background: var(--ink); color: #fff; font-size: .95rem; }
+  .mark { width: 2rem; height: 2rem; }
   .links ul { list-style: none; display: flex; gap: .25rem; margin: 0; padding: 0; }
   .links a { display: block; padding: .5rem .85rem; border-radius: 999px; color: var(--ink); text-decoration: none; font-weight: 550; font-size: .95rem; transition: background-color 150ms var(--ease-out); }
   .links a[aria-current="page"] { background: var(--bg); }
